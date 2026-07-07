@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="360" viewBox="0 0 840 360" role="img" aria-label="the rock ledger">
+  <defs>
+    <linearGradient id="trl-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#0b0b0d"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="360" fill="url(#trl-bg)"/>
+  <circle cx="420" cy="180" r="72" fill="none" stroke="#8fd4c5" stroke-opacity="0.35" stroke-width="3"/>
+  <circle cx="420" cy="180" r="28" fill="#9ec5f0" fill-opacity="0.85"/>
+  <rect x="300" y="248" width="240" height="8" rx="4" fill="#6e6e76"/>
+  <rect x="330" y="268" width="180" height="6" rx="3" fill="#6e6e76" fill-opacity="0.6"/>
+</svg>

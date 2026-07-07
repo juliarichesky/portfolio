@@ -1,0 +1,20 @@
+export const site = {
+  name: 'julia guimarães',
+  handle: 'juliaguimaraes',
+  title: 'desenvolvedora front-end',
+  tagline: 'react · typescript · interfaces',
+  location: 'brasil',
+  education: '3º semestre de ads',
+  school: 'fiap',
+  focus: 'desenvolvimento web',
+  icon: '/avatar.png',
+  avatar: '/julia-guimaraes.png',
+  bio: 'código limpo, interface com personalidade. defendo o design que parece feito por gente, não por máquina.',
+  description:
+    'construo experiências na web com react, typescript e tailwind. gosto de projetos com identidade visual forte e código limpo.',
+  email: 'juliavaleriogs@gmail.com',
+  github: 'https://github.com/juliarichesky',
+  linkedin: 'https://www.linkedin.com/in/juliarichesky/',
+  discord: 'xliessa',
+  mood: '☕ montando esse portfólio',
+} as const

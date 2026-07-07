@@ -1,0 +1,5 @@
+export { CertificatesPage } from './CertificatesPage'
+export { HomePage } from './HomePage'
+export { ProjectPage } from './ProjectPage'
+export { ProjectsPage } from './ProjectsPage'
+export { ResumePage } from './ResumePage'

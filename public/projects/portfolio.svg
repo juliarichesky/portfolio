@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Este portfólio">
+  <rect width="160" height="160" rx="8" fill="#1c1c24"/>
+  <rect x="24" y="28" width="112" height="72" rx="6" fill="#2a2a35" stroke="#4a4a5a"/>
+  <rect x="32" y="40" width="48" height="6" rx="3" fill="#6b7cff"/>
+  <rect x="32" y="52" width="72" height="4" rx="2" fill="#4a4a5a"/>
+  <rect x="32" y="62" width="64" height="4" rx="2" fill="#4a4a5a"/>
+  <rect x="32" y="78" width="40" height="10" rx="5" fill="#3d3d4a"/>
+</svg>
