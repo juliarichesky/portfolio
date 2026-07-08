@@ -1,8 +1,8 @@
 import type { MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import { ProjectStackIcons } from './ProjectStackIcons'
 import { cn } from '@/utils'
-import { SkillTags } from './PostContent'
 
 type ProjectCardProps = {
   id: string
@@ -10,21 +10,30 @@ type ProjectCardProps = {
   description: string
   tags: string[]
   image?: string
+  logo?: string
   liveUrl?: string
   github?: string
   className?: string
 }
 
-function ProjectImage({ src, alt }: { src?: string; alt: string }) {
+function ProjectImage({
+  src,
+  alt,
+  variant,
+}: {
+  src?: string
+  alt: string
+  variant: 'preview' | 'logo'
+}) {
   const [error, setError] = useState(false)
 
   if (!src || error) {
     return (
       <div
-        aria-hidden
-        className="flex h-full w-full items-center justify-center bg-gradient-to-br from-link/15 via-surface to-link-alt/15"
+        aria-hidden={variant === 'logo'}
+        className={cn('project-card__placeholder', `project-card__placeholder--${variant}`)}
       >
-        <span className="text-[0.6rem] tracking-wider text-faint uppercase">preview</span>
+        <span>logo</span>
       </div>
     )
   }
@@ -33,8 +42,10 @@ function ProjectImage({ src, alt }: { src?: string; alt: string }) {
     <img
       src={src}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       onError={() => setError(true)}
-      className="h-full w-full object-cover"
+      className={cn('project-card__image', `project-card__image--${variant}`)}
     />
   )
 }
@@ -42,16 +53,22 @@ function ProjectImage({ src, alt }: { src?: string; alt: string }) {
 function ExternalLink({
   href,
   label,
-  className,
   onClick,
+  className,
 }: {
   href: string
   label: string
-  className: string
   onClick?: (event: MouseEvent) => void
+  className?: string
 }) {
   return (
-    <a href={href} target="_blank" rel="noreferrer" className={className} onClick={onClick}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className={className}
+      onClick={onClick}
+    >
       {label}
     </a>
   )
@@ -63,64 +80,51 @@ export function ProjectCard({
   description,
   tags,
   image,
+  logo,
   liveUrl,
   github,
   className,
 }: ProjectCardProps) {
   const projectHref = `/projetos/${id}`
-  const hasLive = Boolean(liveUrl)
-  const hasGithub = Boolean(github)
 
   return (
-    <article
-      className={cn(
-        'relative overflow-hidden rounded-lg border border-border bg-card',
-        className,
-      )}
-    >
-      <Link
-        to={projectHref}
-        className="absolute inset-0 z-0 rounded-lg"
-        aria-label={`ver projeto ${title}`}
-      />
+    <article className={cn('project-card', className)}>
+      <Link to={projectHref} className="project-card__thumb" aria-label={`ver projeto ${title}`}>
+        <ProjectImage src={image} alt={title} variant="preview" />
+        <ProjectImage src={logo ?? image} alt="" variant="logo" />
+      </Link>
 
-      <div className="relative z-10 flex flex-col sm:flex-row">
-        <div className="relative shrink-0 overflow-hidden border-b border-border sm:w-36 sm:border-r sm:border-b-0 md:w-40">
-          <div className="aspect-[16/10] sm:aspect-auto sm:h-full sm:min-h-[9.5rem]">
-            <ProjectImage src={image} alt={title} />
-          </div>
+      <div className="project-card__content">
+        <div className="project-card__heading">
+          <h3 className="project-card__title">{title}</h3>
+          <span className="project-card__heading-sep" aria-hidden>
+            ·
+          </span>
+          <ProjectStackIcons tags={tags} />
         </div>
 
-        <div className="flex min-w-0 flex-1 flex-col p-4">
-          <h3 className="font-semibold text-fg">{title}</h3>
-          <p className="mt-1.5 text-sm leading-relaxed text-muted">{description}</p>
+        <p className="project-card__description">{description}</p>
 
-          <SkillTags items={tags} className="mt-3" />
-
-          <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4 text-xs">
-            <Link
-              to={projectHref}
-              className="relative z-10 text-fg transition-colors hover:text-link hover:underline"
-            >
-              ver projeto →
-            </Link>
-            {hasLive && liveUrl && (
-              <ExternalLink
-                href={liveUrl}
-                label="ver ao vivo →"
-                className="relative z-10 text-link-alt hover:underline"
-                onClick={(event) => event.stopPropagation()}
-              />
-            )}
-            {hasGithub && github && (
-              <ExternalLink
-                href={github}
-                label="código no github →"
-                className="relative z-10 text-link hover:underline"
-                onClick={(event) => event.stopPropagation()}
-              />
-            )}
-          </div>
+        <div className="project-card__links">
+          <Link to={projectHref} className="project-card__link">
+            ver projeto →
+          </Link>
+          {liveUrl && (
+            <>
+              <span className="project-card__link-sep" aria-hidden>
+                ·
+              </span>
+              <ExternalLink href={liveUrl} label="ao vivo →" className="project-card__link" />
+            </>
+          )}
+          {github && (
+            <>
+              <span className="project-card__link-sep" aria-hidden>
+                ·
+              </span>
+              <ExternalLink href={github} label="ver repositório →" className="project-card__link" />
+            </>
+          )}
         </div>
       </div>
     </article>

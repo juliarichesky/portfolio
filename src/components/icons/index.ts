@@ -1,2 +1,2 @@
 export { CertificateIcon, ResumeIcon } from './NavIcons'
-export { DiscordIcon, EmailIcon, GitHubIcon, LinkedInIcon } from './SocialIcons'
+export { DiscordIcon, EmailIcon, GitHubIcon, LinkedInIcon, WhatsAppIcon } from './SocialIcons'

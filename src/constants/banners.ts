@@ -5,7 +5,7 @@ export type BannerConfig = {
 
 export const banners = {
   sobre: {
-    src: '/banners/sobre.svg',
+    src: '/banners/sobremim.png',
     alt: 'banner sobre mim',
   },
   projetos: {

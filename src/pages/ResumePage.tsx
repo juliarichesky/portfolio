@@ -1,21 +1,11 @@
-import { banners } from '@/constants'
 import { resume } from '@/data'
-import { AccordionLink, Post, PostBody } from '@/components/ui'
-
-function SectionTitle({ children }: { children: string }) {
-  return (
-    <h3 className="mb-2 text-xs font-semibold tracking-wider text-fg uppercase">
-      {children}
-    </h3>
-  )
-}
+import { AccordionLink, Post, PostBody, SectionTitle } from '@/components/ui'
 
 export function ResumePage() {
   return (
     <Post
       id="curriculo"
       title="currículo"
-      banner={banners.curriculo}
       breadcrumb={[{ label: 'início', href: '/' }, { label: 'currículo' }]}
       tags={['resume', 'cv', 'work']}
     >

@@ -16,3 +16,11 @@ export function formatPostDate(date: Date = new Date()) {
 
   return `${months[date.getMonth()]} ${day}${suffix}, ${date.getFullYear()}`
 }
+
+export function formatPostDateCompact(date: Date = new Date()) {
+  const day = date.getDate()
+  const month = date.getMonth() + 1
+  const year = date.getFullYear() % 100
+
+  return `${day}.${month}.${year}`
+}

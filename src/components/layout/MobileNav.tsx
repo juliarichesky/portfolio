@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { site } from '@/constants'
-import { MobileSearch } from '@/components/search'
-import { SidebarContent } from './Sidebar'
+import { WhatsAppIcon } from '@/components/icons'
+import { SidebarMobileContent } from './Sidebar'
+import { SiteLogo } from './SiteLogo'
 import { cn } from '@/utils'
 
 export function MobileNav() {
   const [open, setOpen] = useState(false)
-  const [searchOpen, setSearchOpen] = useState(false)
 
   const close = () => setOpen(false)
 
@@ -55,18 +55,25 @@ export function MobileNav() {
             </svg>
           </button>
 
-          <div className="relative min-w-0 flex-1">
-            <Link
-              to="/"
-              className={cn(
-                'block truncate text-center text-sm font-semibold text-fg transition-opacity duration-300',
-                searchOpen && 'pointer-events-none opacity-0',
-              )}
-            >
-              {site.handle}
-            </Link>
-            <MobileSearch onOpenChange={setSearchOpen} />
-          </div>
+          <Link
+            to="/"
+            className="block min-w-0 flex-1 truncate text-center text-sm font-semibold text-fg"
+          >
+            {site.handle}
+          </Link>
+
+          <a
+            href={site.whatsappUrl || '#'}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp"
+            onClick={(event) => {
+              if (!site.whatsappUrl) event.preventDefault()
+            }}
+            className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-fg"
+          >
+            <WhatsAppIcon className="size-5" />
+          </a>
         </div>
       </header>
 
@@ -80,7 +87,7 @@ export function MobileNav() {
           type="button"
           aria-label="Fechar menu"
           className={cn(
-            'absolute inset-0 cursor-pointer bg-bg/70 backdrop-blur-[2px] transition-opacity duration-300',
+            'absolute inset-0 cursor-pointer bg-bg/70 transition-opacity duration-300',
             open ? 'opacity-100' : 'opacity-0',
           )}
           onClick={close}
@@ -89,16 +96,27 @@ export function MobileNav() {
         <aside
           id="mobile-sidebar"
           className={cn(
-            'absolute top-0 left-0 h-full w-[min(300px,88vw)] overflow-y-auto border-r border-border bg-bg px-5 py-6 shadow-xl transition-transform duration-300 ease-out',
+            'absolute top-0 left-0 h-full w-[min(300px,88vw)] overflow-y-auto border-r border-border bg-bg px-5 py-5 shadow-xl transition-transform duration-300 ease-out',
             open ? 'translate-x-0' : '-translate-x-full',
           )}
         >
-          <div className="mb-4 flex items-center justify-end">
+          <div className="mb-4 flex items-start gap-3">
+            <SiteLogo />
+            <div className="min-w-0 flex-1 pt-0.5">
+              <Link
+                to="/"
+                onClick={close}
+                className="block truncate text-sm font-semibold text-fg hover:text-link"
+              >
+                {site.name}
+              </Link>
+              <p className="mt-0.5 truncate text-xs text-faint">{site.title}</p>
+            </div>
             <button
               type="button"
               aria-label="Fechar menu"
               onClick={close}
-              className="flex size-9 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-fg"
+              className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors hover:bg-surface hover:text-fg"
             >
               <svg
                 aria-hidden
@@ -113,7 +131,7 @@ export function MobileNav() {
             </button>
           </div>
 
-          <SidebarContent onNavigate={close} />
+          <SidebarMobileContent onNavigate={close} />
         </aside>
       </div>
     </>

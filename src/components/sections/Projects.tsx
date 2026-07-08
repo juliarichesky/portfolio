@@ -1,14 +1,16 @@
-import { banners } from '@/constants'
 import { featuredProjects } from '@/data'
-import { AccordionLink, Post, PostBody, ProjectCard } from '@/components/ui'
+import { Post, PostBody, PostFooterLink, ProjectCard } from '@/components/ui'
 
 export function Projects() {
   return (
-    <Post id="projetos" title="projetos" banner={banners.projetos} tags={['projects', 'work', 'code']}>
-      <PostBody>
-        <p>alguns dos meus projetos mais recentes.</p>
-
-        <ul className="space-y-4">
+    <Post
+      id="projetos"
+      title="projetos"
+      tags={['projects', 'work', 'code']}
+      footer={<PostFooterLink to="/projetos" label="visualizar mais projetos" />}
+    >
+      <PostBody className="about-prose">
+        <ul className="project-list">
           {featuredProjects.map((project) => (
             <li key={project.id}>
               <ProjectCard
@@ -17,14 +19,13 @@ export function Projects() {
                 description={project.description}
                 tags={project.tags}
                 image={project.image}
+                logo={project.logo}
                 liveUrl={project.liveUrl}
                 github={project.github}
               />
             </li>
           ))}
         </ul>
-
-        <AccordionLink to="/projetos" label="visualizar mais projetos" />
       </PostBody>
     </Post>
   )

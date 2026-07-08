@@ -1,5 +1,4 @@
 import { Navigate, useParams } from 'react-router-dom'
-import { banners } from '@/constants'
 import { getProjectById } from '@/data'
 import { Post, PostBody, SkillTags } from '@/components/ui'
 
@@ -15,11 +14,6 @@ export function ProjectPage() {
     <Post
       id={project.id}
       title={project.title}
-      banner={
-        project.image
-          ? { src: project.image, alt: `preview ${project.title}` }
-          : banners.projetos
-      }
       breadcrumb={[
         { label: 'início', href: '/' },
         { label: 'projetos', href: '/projetos' },

@@ -15,7 +15,9 @@ export const projects: Project[] = [
     ],
     tags: ['react', 'typescript', 'tailwindcss', 'vite'],
     image: '/projects/the-rock-ledger.png',
+    logo: 'https://api.iconify.design/mdi/guitar-electric.svg?color=%238fd4c5',
     liveUrl: 'https://the-rock-ledger.vercel.app/',
+    github: 'https://github.com/juliarichesky/the-rock-ledger',
     featured: true,
   },
   {
@@ -32,7 +34,9 @@ export const projects: Project[] = [
     ],
     tags: ['react', 'typescript', 'tailwindcss', 'ui'],
     image: '/projects/cherry-diner.png',
+    logo: '/banners/logo-cherry-diner.png',
     liveUrl: 'https://50s-cherry-diner.vercel.app/',
+    github: 'https://github.com/juliarichesky/cherry-diner',
     featured: true,
   },
   {
@@ -49,7 +53,9 @@ export const projects: Project[] = [
     ],
     tags: ['react', 'typescript', 'tailwindcss', 'api'],
     image: '/projects/terranova.png',
+    logo: '/banners/logo-terranova-branco.png',
     liveUrl: 'https://terra-nova-delta.vercel.app/',
+    github: 'https://github.com/juspanopoulos/TerraNova',
     featured: true,
   },
 ]

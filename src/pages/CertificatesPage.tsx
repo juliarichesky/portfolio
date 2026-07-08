@@ -1,4 +1,3 @@
-import { banners } from '@/constants'
 import { certificates } from '@/data'
 import { Post, PostBody } from '@/components/ui'
 
@@ -7,7 +6,6 @@ export function CertificatesPage() {
     <Post
       id="certificados"
       title="certificados"
-      banner={banners.certificados}
       breadcrumb={[{ label: 'início', href: '/' }, { label: 'certificados' }]}
       tags={['certificates', 'courses', 'learning']}
     >

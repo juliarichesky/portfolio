@@ -6,6 +6,7 @@ export type Project = {
   highlights: string[]
   tags: string[]
   image?: string
+  logo?: string
   liveUrl?: string
   github?: string
   featured?: boolean
